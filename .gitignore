@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (если кто-то решит добавить tooling)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Build artifacts (на всякий случай)
+dist/
+build/
+*.log
+
+# OS thumbnails
+Thumbs.db
+ehthumbs.db
+
+# Generated PNG из SVG-исходников (опционально — можно коммитить)
+# assets/icon-*.png

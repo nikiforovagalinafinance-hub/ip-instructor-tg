@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<title>ИП для разработчика</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eef1f4;
+  --surface: #fff;
+  --surface2: #f8f9fc;
+  --border: #e2e6ea;
+  --text: #1e293b;
+  --text2: #475569;
+  --text3: #94a3b8;
+  --accent: #f59e0b;
+  --indigo: #4f46e5;
+  --indigo-soft: #eef2ff;
+  --indigo-hover: #4338ca;
+  --green: #047857;
+  --red: #dc2626;
+  --header-bg: #0d1117;
+  --header-logo-bg: #1a1200;
+  --info-blue-bg: #f0f9ff;
+  --info-blue-border: #bae6fd;
+  --info-blue-text: #0c4a6e;
+  --info-amber-bg: #fffbeb;
+  --info-amber-border: #fde68a;
+  --info-amber-text: #78350f;
+  --info-red-bg: #fef2f2;
+  --info-red-border: #fecaca;
+  --info-red-text: #7f1d1d;
+  --info-green-bg: #ecfdf5;
+  --info-green-border: #a7f3d0;
+  --info-green-text: #064e3b;
+  --sticky-top-h: 96px;
+  --safe-top: env(safe-area-inset-top, 0);
+  --safe-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Dark theme support — both via Telegram and prefers-color-scheme */
+body.tg-dark {
+  --bg: #17212b;
+  --surface: #232e3c;
+  --surface2: #1d2733;
+  --border: #2f3d4d;
+  --text: #f5f5f5;
+  --text2: #aeb8c2;
+  --text3: #7a8a99;
+  --indigo-soft: #28304a;
+  --info-blue-bg: #1b2a3a;
+  --info-blue-border: #2c4159;
+  --info-blue-text: #93c5fd;
+  --info-amber-bg: #2a2418;
+  --info-amber-border: #4a3e1f;
+  --info-amber-text: #fcd34d;
+  --info-red-bg: #2a1818;
+  --info-red-border: #4a1f1f;
+  --info-red-text: #fca5a5;
+  --info-green-bg: #16291f;
+  --info-green-border: #1f4a32;
+  --info-green-text: #6ee7b7;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 15px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: contain;
+}
+.mono { font-family: 'IBM Plex Mono', monospace; }
+button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { -webkit-tap-highlight-color: transparent; }
+
+/* ============ STICKY HEADER ============ */
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  padding-top: var(--safe-top);
+}
+.topbar { background: var(--header-bg); padding: 12px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; max-width: 720px; margin: 0 auto; }
+.logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  background: var(--header-logo-bg);
+  color: var(--accent);
+  padding: 5px 10px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.brand-title { color: #e2e8f0; font-size: 14px; font-weight: 500; }
+.brand-sub { color: #94a3b8; font-size: 11px; font-family: 'IBM Plex Mono', monospace; margin-left: auto; white-space: nowrap; }
+.brand-tg {
+  display: flex; align-items: center; gap: 5px; margin-left: 8px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  color: #94a3b8;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  text-decoration: none; white-space: nowrap; flex-shrink: 0;
+  transition: all .15s;
+}
+.brand-tg:hover { background: rgba(255,255,255,0.13); color: #e2e8f0; border-color: rgba(255,255,255,0.22); }
+.brand-tg svg { flex-shrink: 0; }
+@media (max-width: 360px) { .brand-tg span { display: none; } .brand-tg { padding: 5px 7px; } }
+
+/* CHANNEL CARD */
+.channel-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 14px;
+  background: #0d1117;
+  border: 1.5px solid #1e293b;
+  border-radius: 9px;
+  text-decoration: none; margin-bottom: 12px;
+  transition: all .15s;
+}
+.channel-card:hover { background: #131c2e; border-color: #334155; }
+.channel-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #38bdf8 0%, #4f46e5 100%);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; flex-shrink: 0;
+}
+.channel-body { flex: 1; min-width: 0; }
+.channel-name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em; }
+.channel-desc { font-size: 12px; color: #64748b; margin-top: 2px; line-height: 1.35; }
+.channel-arrow { font-size: 16px; color: #334155; flex-shrink: 0; transition: transform .15s; }
+.channel-card:hover .channel-arrow { transform: translateX(3px); color: #64748b; }
+
+/* In Telegram: hide topbar (TG shows its own) */
+body.in-telegram .topbar { display: none; }
+body.in-telegram .sticky-top { background: var(--surface); }
+body.in-telegram .sticky-top { padding-top: 0; }
+
+/* ============ TABS ============ */
+.tabs { background: var(--surface); border-bottom: 1px solid var(--border); }
+.tabs-inner { max-width: 720px; margin: 0 auto; display: flex; }
+.tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--text3);
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  min-height: 56px;
+}
+.tab-title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.tab-sub { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.09em; font-weight: 700; opacity: 0.7; line-height: 1; }
+.tab.active { color: var(--indigo); border-bottom-color: var(--indigo); }
+.tab.active .tab-sub { opacity: 0.9; }
+
+/* ============ LAYOUT ============ */
+main { max-width: 720px; margin: 0 auto; padding: 18px 14px calc(80px + var(--safe-bottom)); }
+.block { display: none; }
+.block.active { display: block; animation: fadeUp .25s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ CARDS ============ */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  padding: 18px 16px;
+  margin-bottom: 14px;
+}
+
+/* ============ QUIZ PROGRESS ============ */
+.quiz-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 0 4px; }
+.quiz-progress-track { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: var(--indigo); border-radius: 2px; transition: width .3s ease; }
+.quiz-progress-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text3); letter-spacing: 0.04em; font-weight: 700; white-space: nowrap; }
+
+/* ============ QUIZ STEPS ============ */
+.quiz-step { display: none; animation: fadeUp .25s ease; }
+.quiz-step.active { display: block; }
+.quiz-step h2 { font-size: 20px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+.quiz-hint { color: var(--text2); font-size: 14px; margin-bottom: 18px; }
+
+/* ============ FORMS ============ */
+.select-wrap { position: relative; margin-bottom: 16px; }
+.select-wrap select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 14px 36px 14px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  min-height: 48px;
+}
+.select-wrap select:focus { outline: 2px solid var(--indigo); outline-offset: -1px; border-color: var(--indigo); }
+.select-wrap::after { content: '▾'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; font-size: 14px; }
+
+.yn-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.yn-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 14px 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  transition: all .15s;
+  min-height: 56px;
+}
+.yn-btn:hover { border-color: var(--indigo); }
+.yn-btn.selected { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
+
+/* ============ BUTTONS ============ */
+.btn-primary, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 48px;
+  border: 1.5px solid transparent;
+  transition: all .15s;
+  text-decoration: none;
+}
+.btn-primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+.btn-primary:hover:not(:disabled) { background: var(--indigo-hover); border-color: var(--indigo-hover); }
+.btn-primary:disabled { background: var(--text3); border-color: var(--text3); cursor: not-allowed; opacity: .6; }
+.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--text2); }
+.btn-ghost:disabled { opacity: .4; cursor: not-allowed; }
+
+.step-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.step-nav .btn-ghost, .step-nav .btn-primary { flex: 1; }
+
+/* ============ MULTI-SELECT ============ */
+.multi-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.multi-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all .15s;
+  min-height: 48px;
+}
+.multi-item:hover { border-color: var(--indigo); }
+.multi-item input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--border); border-radius: 4px;
+  flex-shrink: 0; margin-top: 2px;
+  position: relative; cursor: pointer; background: var(--surface);
+}
+.multi-item input[type="checkbox"]:checked { background: var(--indigo); border-color: var(--indigo); }
+.multi-item input[type="checkbox"]:checked::after {
+  content: '✓'; position: absolute; color: #fff;
+  font-size: 14px; font-weight: 700;
+  top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 1;
+}
+.multi-item.checked { background: var(--indigo-soft); border-color: var(--indigo); }
+.multi-item-label { font-size: 14.5px; font-weight: 500; }
+.multi-item-sub { font-size: 12.5px; color: var(--text2); margin-top: 2px; }
+
+/* ============ RESULT ============ */
+.result-rate {
+  text-align: center;
+  padding: 22px 16px;
+  background: var(--indigo-soft);
+  border-radius: 9px;
+  margin-bottom: 14px;
+  border: 1.5px solid #c7d2fe;
+}
+body.tg-dark .result-rate { border-color: #4f46e5; }
+.result-rate-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; font-weight: 700; color: var(--indigo); text-transform: uppercase; }
+.result-rate-value { font-size: 64px; font-weight: 700; color: var(--indigo); line-height: 1; margin: 8px 0; }
+.result-rate-mode { font-size: 14px; color: var(--text2); font-weight: 500; }
+.result-section { margin-bottom: 14px; }
+.result-section h4 { font-size: 12px; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 8px; font-weight: 700; }
+
+/* ============ INFO BOXES ============ */
+.info { border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.5; border: 1.5px solid; }
+.info ul { margin: 6px 0 0 18px; padding: 0; }
+.info ul li { margin-bottom: 4px; }
+.info-blue { background: var(--info-blue-bg); border-color: var(--info-blue-border); color: var(--info-blue-text); }
+.info-amber { background: var(--info-amber-bg); border-color: var(--info-amber-border); color: var(--info-amber-text); }
+.info-red { background: var(--info-red-bg); border-color: var(--info-red-border); color: var(--info-red-text); }
+.info-green { background: var(--info-green-bg); border-color: var(--info-green-border); color: var(--info-green-text); }
+.info-title { font-weight: 700; display: block; margin-bottom: 4px; }
+.info b { font-weight: 700; }
+
+/* ============ CALCULATOR ============ */
+.calc-input-wrap { margin-bottom: 14px; }
+.calc-input-label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; color: var(--text3); font-weight: 700; margin-bottom: 6px; text-transform: uppercase; }
+.calc-input {
+  width: 100%; padding: 14px 16px;
+  border: 1.5px solid var(--border); border-radius: 9px;
+  background: var(--surface);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px; font-weight: 700; color: var(--text);
+  min-height: 52px;
+}
+.calc-input:focus { outline: 2px solid var(--indigo); outline-offset: -1px; border-color: var(--indigo); }
+.calc-result { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 9px; padding: 4px 14px; margin-bottom: 12px; }
+.calc-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--border); gap: 12px; }
+.calc-row:last-child { border-bottom: none; }
+.calc-row-label { font-size: 13px; color: var(--text2); }
+.calc-row-value { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.calc-row.total { border-top: 2px solid var(--text); border-bottom: 1px dashed var(--border); padding-top: 10px; margin-top: 4px; }
+.calc-row.total .calc-row-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.calc-row.total .calc-row-value { font-size: 17px; color: var(--indigo); }
+.calc-row.income .calc-row-value { color: var(--green); }
+.calc-row.zero .calc-row-value { color: var(--green); text-decoration: line-through; opacity: .8; }
+
+/* ============ INSTRUCTOR PROGRESS ============ */
+.instructor-progress {
+  position: sticky;
+  top: var(--sticky-top-h);
+  z-index: 80;
+  background: var(--bg);
+  padding: 10px 14px 12px;
+  margin: -18px -14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; }
+.progress-step-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; font-weight: 700; color: var(--indigo); }
+.progress-title { font-size: 13px; font-weight: 600; color: var(--text); text-align: right; }
+.progress-track { display: flex; gap: 4px; }
+.progress-segment { flex: 1; height: 4px; background: var(--border); border-radius: 2px; transition: background .2s, opacity .2s; }
+.progress-segment.completed { background: var(--indigo); opacity: .55; }
+.progress-segment.active { background: var(--indigo); }
+
+/* ============ INSTRUCTOR STEPS ============ */
+.instr-step { display: none; }
+.instr-step.active { display: block; animation: fadeUp .25s ease; }
+.step-badge { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; background: var(--indigo-soft); color: var(--indigo); padding: 4px 9px; border-radius: 4px; margin-bottom: 10px; }
+.instr-step h2 { font-size: 22px; font-weight: 600; line-height: 1.25; margin-bottom: 8px; }
+.instr-step > p { color: var(--text2); margin-bottom: 12px; font-size: 14.5px; }
+.instr-step h4 { margin: 16px 0 8px; font-size: 13px; color: var(--text2); font-weight: 600; }
+
+/* ============ CHECKLIST ============ */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+  cursor: pointer; user-select: none; transition: all .15s;
+  min-height: 48px;
+}
+.check-item:hover { border-color: var(--text3); }
+.check-item.checked { background: var(--info-green-bg); border-color: var(--info-green-border); }
+.check-item.checked .check-text { opacity: .8; }
+.check-box {
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--border); border-radius: 4px;
+  flex-shrink: 0; background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff;
+  margin-top: 1px; transition: all .15s;
+}
+.check-item.checked .check-box { background: var(--green); border-color: var(--green); }
+.check-item.checked .check-box::after { content: '✓'; }
+.check-text { font-size: 14.5px; line-height: 1.4; }
+.check-sub { font-size: 12.5px; color: var(--text2); margin-top: 2px; display: block; }
+.check-content { flex: 1; min-width: 0; }
+
+/* ============ OKVED ============ */
+.okved-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.okved-item {
+  display: flex; gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface2); border: 1.5px solid var(--border); border-radius: 8px;
+  cursor: pointer; transition: all .15s; user-select: none;
+}
+.okved-item:hover { border-color: var(--text3); }
+.okved-item.checked { background: var(--info-blue-bg); border-color: var(--info-blue-border); }
+.okved-item.main { border-color: var(--accent); background: #fff8eb; }
+body.tg-dark .okved-item.main { background: #2a2418; border-color: var(--accent); }
+.okved-item.main.checked { background: #fef3c7; border-color: var(--accent); }
+body.tg-dark .okved-item.main.checked { background: #3a3018; }
+.okved-check {
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--border); border-radius: 4px;
+  flex-shrink: 0; background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff; margin-top: 1px;
+}
+.okved-item.checked .okved-check { background: var(--indigo); border-color: var(--indigo); }
+.okved-item.checked .okved-check::after { content: '✓'; }
+.okved-item.main.checked .okved-check { background: var(--accent); border-color: var(--accent); }
+.okved-info { flex: 1; min-width: 0; }
+.okved-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.okved-code { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; color: var(--text); }
+.okved-name { font-size: 14px; color: var(--text); margin-top: 3px; }
+.okved-who { font-size: 12px; color: var(--text2); margin-top: 3px; }
+.okved-badge { background: var(--accent); color: #fff; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 3px; }
+
+/* ============ METHODS ============ */
+.methods-list { display: flex; flex-direction: column; gap: 12px; margin: 18px 0 12px; }
+.method-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 9px; padding: 14px; position: relative; }
+.method-card.recommended { border-color: var(--indigo); background: var(--indigo-soft); }
+.method-card.recommended::before {
+  content: '🏆 РЕКОМЕНДУЕМ';
+  position: absolute; top: -9px; left: 12px;
+  background: var(--indigo); color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 2px 7px; border-radius: 3px;
+}
+.method-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.method-meta { display: flex; gap: 8px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text2); margin-bottom: 6px; }
+.method-meta span { background: var(--surface2); padding: 3px 8px; border-radius: 4px; font-weight: 700; }
+.method-card.recommended .method-meta span { background: var(--surface); }
+.method-need { font-size: 13px; color: var(--text2); line-height: 1.45; }
+
+/* ============ MODES ============ */
+.mode-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.mode-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; }
+.mode-name { font-weight: 600; font-size: 14.5px; }
+.mode-rate { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--indigo); font-size: 14px; }
+.mode-when { grid-column: 1 / -1; font-size: 12.5px; color: var(--text2); margin-top: 2px; }
+
+/* ============ ACTIONS ============ */
+.action-list { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+.action-card { display: flex; gap: 12px; padding: 14px; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 9px; }
+.action-icon { font-size: 26px; flex-shrink: 0; width: 44px; height: 44px; background: var(--surface); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.action-content { flex: 1; min-width: 0; }
+.action-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.action-desc { font-size: 13.5px; color: var(--text2); line-height: 1.5; }
+.action-desc .mono { color: var(--indigo); font-weight: 700; }
+
+/* ============ TOOLTIP ============ */
+.term { position: relative; display: inline; color: var(--indigo); border-bottom: 1px dotted var(--indigo); cursor: help; font-weight: 600; }
+.term-icon { display: inline-block; width: 14px; height: 14px; background: var(--indigo); color: #fff; border-radius: 50%; font-size: 9px; font-weight: 700; text-align: center; line-height: 14px; margin-left: 3px; vertical-align: super; font-family: 'IBM Plex Mono', monospace; }
+.term-tip {
+  display: none; position: absolute;
+  bottom: calc(100% + 8px); left: 0;
+  background: #1e293b; color: #fff;
+  padding: 8px 10px; border-radius: 6px;
+  font-size: 12px; font-weight: 400; line-height: 1.45;
+  width: 240px; max-width: calc(100vw - 40px);
+  z-index: 200; text-align: left;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+.term-tip::after { content: ''; position: absolute; top: 100%; left: 16px; border: 5px solid transparent; border-top-color: #1e293b; }
+.term-tip.show { display: block; }
+
+/* ============ RULES & REASONS ============ */
+.rules-list { display: flex; flex-direction: column; gap: 6px; padding-left: 0; list-style: none; margin-bottom: 12px; }
+.rules-list li { padding-left: 22px; position: relative; font-size: 13.5px; color: var(--text2); line-height: 1.5; }
+.rules-list li::before { content: '▸'; position: absolute; left: 6px; top: 0; color: var(--indigo); font-weight: 700; }
+.reasons-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.reason-item { padding: 8px 12px; background: var(--info-red-bg); border: 1px solid var(--info-red-border); border-radius: 6px; font-size: 13px; color: var(--info-red-text); }
+
+/* ============ QUIZ LINK / RESULT ============ */
+.quiz-link {
+  display: flex; align-items: center; justify-content: center;
+  padding: 13px 14px;
+  background: var(--indigo-soft); border: 1.5px solid var(--indigo); border-radius: 9px;
+  text-decoration: none; color: var(--indigo);
+  margin: 12px 0; font-size: 14px; font-weight: 600; min-height: 48px;
+}
+.your-result {
+  background: linear-gradient(135deg, var(--indigo-soft) 0%, #f5f3ff 100%);
+  border: 1.5px solid var(--indigo); border-radius: 9px;
+  padding: 14px; margin: 12px 0;
+}
+body.tg-dark .your-result { background: linear-gradient(135deg, #28304a 0%, #2a2540 100%); }
+.your-result-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; font-weight: 700; color: var(--indigo); text-transform: uppercase; margin-bottom: 6px; }
+.your-result-mode { font-size: 16px; font-weight: 600; }
+.your-result-rate { font-family: 'IBM Plex Mono', monospace; color: var(--indigo); font-weight: 700; }
+
+.disclaimer { font-size: 11.5px; color: var(--text3); text-align: center; margin: 14px 0 8px; line-height: 1.5; font-style: italic; }
+.disclaimer a { color: var(--text2); }
+.ext-link { color: var(--indigo); text-decoration: underline; font-weight: 500; word-break: break-word; }
+
+/* ============ FINISH ============ */
+.finish-banner {
+  background: linear-gradient(135deg, var(--info-green-bg) 0%, #d1fae5 100%);
+  border: 1.5px solid var(--info-green-border); border-radius: 9px;
+  padding: 18px 16px; text-align: center; margin: 14px 0;
+}
+body.tg-dark .finish-banner { background: linear-gradient(135deg, #16291f 0%, #1a3326 100%); }
+.finish-emoji { font-size: 40px; line-height: 1; }
+.finish-title { font-size: 18px; font-weight: 600; margin: 10px 0 4px; color: var(--info-green-text); }
+.finish-text { font-size: 14px; color: var(--info-green-text); }
+
+/* ============ TG SHARE BUTTON ============ */
+.share-block {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 14px; margin: 14px 0;
+  text-align: center;
+}
+.share-block-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.share-block-text { font-size: 13px; color: var(--text2); margin-bottom: 10px; }
+.share-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--indigo); color: #fff; border: none;
+  padding: 10px 18px; border-radius: 8px;
+  font-size: 14px; font-weight: 600;
+  min-height: 44px;
+}
+
+/* ============ REGION PICKER ============ */
+.region-search-wrap { position: relative; margin-bottom: 10px; }
+.region-search {
+  width: 100%;
+  padding: 13px 14px 13px 40px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  min-height: 48px;
+  transition: border-color .15s;
+}
+.region-search:focus { outline: 2px solid var(--indigo); outline-offset: -1px; border-color: var(--indigo); }
+.region-search::placeholder { color: var(--text3); }
+.region-search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 16px; pointer-events: none; line-height: 1; }
+.region-list {
+  display: flex; flex-direction: column; gap: 6px;
+  max-height: 340px; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.region-group-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--text3);
+  padding: 6px 4px 2px; margin-top: 4px;
+}
+.region-group-label:first-child { margin-top: 0; }
+.region-btn {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 11px 14px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  text-align: left;
+  cursor: pointer; transition: all .15s; min-height: 48px;
+}
+.region-btn:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+.region-btn.selected { border-color: var(--indigo); background: var(--indigo-soft); }
+.region-btn-left { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.region-btn-name { font-size: 14.5px; font-weight: 500; color: var(--text); line-height: 1.3; }
+.region-btn.selected .region-btn-name { color: var(--indigo); font-weight: 600; }
+.region-btn-hint { font-size: 11.5px; color: var(--text3); line-height: 1.35; }
+.region-btn:hover .region-btn-hint, .region-btn.selected .region-btn-hint { color: var(--text2); }
+.region-badge {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;
+  margin-top: 3px;
+}
+.badge-holiday { background: #dcfce7; color: #166534; }
+.badge-combo { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.badge-reduced { background: #dbeafe; color: #1e40af; }
+.badge-tatarstan { background: #dbeafe; color: #1e40af; }
+.badge-standard { background: var(--surface2); color: var(--text3); }
+body.tg-dark .badge-holiday, body.tg-dark .badge-combo { background: #14352a; color: #6ee7b7; border-color: #1f4a32; }
+body.tg-dark .badge-reduced, body.tg-dark .badge-tatarstan { background: #1c2c4c; color: #93c5fd; }
+
+/* CONDITION CARD */
+.condition-card { border-radius: 8px; padding: 14px; border: 1.5px solid; }
+.condition-holiday, .condition-combo { background: var(--info-green-bg); border-color: var(--info-green-border); }
+.condition-reduced { background: var(--info-blue-bg); border-color: var(--info-blue-border); }
+.condition-standard { background: var(--surface2); border-color: var(--border); }
+.cond-header { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
+.cond-type { font-weight: 700; font-size: 14px; color: var(--text); }
+.cond-duration { font-size: 12.5px; color: var(--text2); line-height: 1.4; }
+.cond-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+.cond-list li { font-size: 13px; color: var(--text2); line-height: 1.45; }
+.region-empty {
+  text-align: center; color: var(--text3); font-size: 13.5px;
+  padding: 20px 0; display: none;
+}
+.region-selected-display {
+  display: none; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px;
+  background: var(--indigo-soft); border: 1.5px solid var(--indigo); border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 14.5px; font-weight: 600; color: var(--indigo);
+  min-height: 48px;
+}
+.region-selected-display.visible { display: flex; }
+.region-change-btn {
+  background: none; border: none; color: var(--indigo);
+  font-size: 12px; font-family: 'IBM Plex Mono', monospace; font-weight: 700;
+  letter-spacing: .04em; cursor: pointer; padding: 2px 6px; border-radius: 4px;
+  white-space: nowrap; opacity: .7; text-transform: uppercase;
+}
+.region-change-btn:hover { opacity: 1; background: #c7d2fe; }
+
+/* ============ UTILITIES ============ */
+.hidden { display: none !important; }
+
+/* ============ MOBILE ============ */
+@media (max-width: 380px) {
+  main { padding: 16px 12px calc(80px + var(--safe-bottom)); }
+  .card { padding: 16px 14px; }
+  .quiz-step h2 { font-size: 18px; }
+  .instr-step h2 { font-size: 20px; }
+  .result-rate-value { font-size: 52px; }
+  .brand-sub { display: none; }
+  .yn-btn { font-size: 13.5px; }
+  .calc-row { gap: 8px; }
+  .calc-row-label { font-size: 12.5px; }
+  .progress-title { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sticky-top">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">FINTOOLS</span>
+      <span class="brand-title">ИП-инструктор</span>
+      <span class="brand-sub">v1 · 2026</span>
+      <a href="https://t.me/cfoaipractice" target="_blank" rel="noopener" class="brand-tg" aria-label="Telegram-канал CFO+AI">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.708l-1.68 7.924c-.127.56-.458.697-.928.434l-2.56-1.887-1.236 1.19c-.137.137-.252.252-.516.252l.184-2.61 4.748-4.29c.206-.184-.045-.286-.32-.102L7.37 14.39l-2.52-.787c-.548-.172-.56-.548.115-.812l9.83-3.79c.457-.165.857.102.709.812h-.574z" fill="currentColor"/>
+        </svg>
+        <span>CFO+AI</span>
+      </a>
+    </div>
+  </header>
+  <nav class="tabs">
+    <div class="tabs-inner">
+      <button class="tab active" data-tab="quiz">
+        <span class="tab-title">🎯 Выбор режима</span>
+        <span class="tab-sub">КВИЗ</span>
+      </button>
+      <button class="tab" data-tab="instructor">
+        <span class="tab-title">📋 Открытие ИП</span>
+        <span class="tab-sub">7 ШАГОВ</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ============ BLOCK 1: QUIZ ============ -->
+  <section id="quiz-block" class="block active">
+    <div class="card">
+      <div class="quiz-progress" id="quiz-progress-wrap">
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 20%"></div>
+        </div>
+        <div class="quiz-progress-label" id="quiz-progress-label">1 / 5</div>
+      </div>
+
+      <div class="quiz-step active" data-step="1">
+        <h2>В каком регионе регистрируете ИП?</h2>
+        <p class="quiz-hint">От региона зависит ставка налога: от 0% до 6%.</p>
+        <div class="info info-blue" style="margin-bottom: 12px;">
+          <span class="info-title">💡 Регион — по прописке</span>
+          Указывайте регион постоянной регистрации (<span class="term" data-term="propiska">прописки<span class="term-icon">i</span><span class="term-tip">Штамп о постоянной регистрации в паспорте. ИП всегда регистрируется по адресу прописки — не по месту фактического проживания, работы или временной регистрации.</span></span>), а не место фактического проживания.
+        </div>
+        <div class="info info-amber" style="margin-bottom: 16px;">
+          <span class="info-title">⚖️ Три механизма льгот</span>
+          🌱 <b>Каникулы 0%</b> — 2 года, только для впервые открывающих ИП<br>
+          🌿 <b>0%→1%</b> — комбо (Амур, Приморский): сначала каникулы, потом IT-льгота<br>
+          ✨ <b>1%</b> — постоянная IT-льгота (Ростов, Татарстан)<br>
+          Бейдж справа от каждого региона показывает доступную ставку.
+        </div>
+
+        <!-- Выбранный регион (показывается после выбора) -->
+        <div class="region-selected-display" id="region-selected-display">
+          <span id="region-selected-name">—</span>
+          <button class="region-change-btn" id="region-change-btn" type="button">Изменить</button>
+        </div>
+
+        <!-- Поиск + список -->
+        <div id="region-picker">
+          <div class="region-search-wrap">
+            <span class="region-search-icon">🔍</span>
+            <input type="text" class="region-search" id="region-search-input"
+              placeholder="Начните вводить регион…" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="region-list" id="region-list"></div>
+          <div class="region-empty" id="region-empty">Регион не найден — выберите «Другой регион»</div>
+        </div>
+
+        <div class="step-nav" style="margin-top:18px;">
+          <button class="btn-ghost" disabled>← Назад</button>
+          <button class="btn-primary" id="q1-next" data-quiz-next disabled>Дальше →</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="2">
+        <h2>Вы открываете ИП впервые?</h2>
+        <p class="quiz-hint">Льготы 0% и 1% — только для первой регистрации ИП. Если вы уже были ИП и закрыли — это <b>не «впервые»</b>. Самозанятость (НПД) без статуса ИП — не считается, она не блокирует льготу.</p>
+        <div class="yn-buttons">
+          <button class="yn-btn" data-yn="firstIP" data-val="true">✓ Да, впервые</button>
+          <button class="yn-btn" data-yn="firstIP" data-val="false">Нет, уже был</button>
+        </div>
+        <div class="step-nav">
+          <button class="btn-ghost" data-quiz-prev>← Назад</button>
+          <button class="btn-primary" data-quiz-next disabled>Дальше →</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="3">
+        <h2>Не меняли прописку после 2024 года?</h2>
+        <p class="quiz-hint">Налоговая откажет в льготе, если вы сменили прописку в льготный регион незадолго до открытия ИП. Если родились/живёте в регионе давно — отвечайте «не менял».</p>
+        <div class="yn-buttons">
+          <button class="yn-btn" data-yn="noRegionChange" data-val="true">✓ Не менял</button>
+          <button class="yn-btn" data-yn="noRegionChange" data-val="false">Переезжал</button>
+        </div>
+        <div class="step-nav">
+          <button class="btn-ghost" data-quiz-prev>← Назад</button>
+          <button class="btn-primary" data-quiz-next disabled>Дальше →</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="4">
+        <h2>У вас нет наёмных работников?</h2>
+        <p class="quiz-hint">«ИП без работников» = вы один работаете по трудовому договору только на себя. Договоры <span class="term" data-term="gph">ГПХ<span class="term-icon">i</span><span class="term-tip">Гражданско-правовой характер — договор с самозанятым, другим ИП или физлицом на разовые работы. Не считается наёмом, не требует уплаты страховых взносов как за работника.</span></span> с подрядчиками или другими ИП не считаются наймом.</p>
+        <div class="yn-buttons">
+          <button class="yn-btn" data-yn="noEmployees" data-val="true">✓ Я один</button>
+          <button class="yn-btn" data-yn="noEmployees" data-val="false">Есть сотрудники</button>
+        </div>
+        <div class="step-nav">
+          <button class="btn-ghost" data-quiz-prev>← Назад</button>
+          <button class="btn-primary" data-quiz-next disabled>Дальше →</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="5">
+        <h2>Минимум 70% дохода — от IT?</h2>
+        <p class="quiz-hint">Доход именно от деятельности по кодам ОКВЭД группы 62.xx (разработка ПО, IT-консалтинг, DevOps). Считается за весь налоговый период — календарный год. Если IT — ваша основная работа, скорее всего «да».</p>
+        <div class="yn-buttons">
+          <button class="yn-btn" data-yn="itIncome70" data-val="true">✓ Да, 70%+</button>
+          <button class="yn-btn" data-yn="itIncome70" data-val="false">Меньше 70%</button>
+        </div>
+        <div class="step-nav">
+          <button class="btn-ghost" data-quiz-prev>← Назад</button>
+          <button class="btn-primary" data-quiz-next disabled>Дальше →</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="6">
+        <h2>Татарстан: подтвердите условия</h2>
+        <p class="quiz-hint">Для 1% в Татарстане нужно соответствовать хотя бы одному из условий:</p>
+        <div class="multi-list">
+          <label class="multi-item">
+            <input type="checkbox" data-tat="small_town">
+            <div>
+              <div class="multi-item-label">Прописка в городе до 7 тыс. жителей</div>
+              <div class="multi-item-sub">По данным Росстата</div>
+            </div>
+          </label>
+          <label class="multi-item">
+            <input type="checkbox" data-tat="it_90">
+            <div>
+              <div class="multi-item-label">Доход от IT — больше 90%</div>
+              <div class="multi-item-sub">За налоговый период</div>
+            </div>
+          </label>
+          <label class="multi-item">
+            <input type="checkbox" data-tat="technopark">
+            <div>
+              <div class="multi-item-label">Резидент технопарка</div>
+              <div class="multi-item-sub">В сфере высоких технологий</div>
+            </div>
+          </label>
+        </div>
+        <div class="step-nav">
+          <button class="btn-ghost" data-quiz-prev>← Назад</button>
+          <button class="btn-primary" data-quiz-finish disabled>Показать результат →</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="result">
+        <div class="result-rate">
+          <div class="result-rate-label">Ваша ставка</div>
+          <div class="result-rate-value mono" id="result-rate">6%</div>
+          <div class="result-rate-mode" id="result-mode">УСН Доходы · стандарт</div>
+        </div>
+
+        <div id="result-explanation"></div>
+
+        <div class="result-section">
+          <h4>Условие сохранения ставки</h4>
+          <div class="info info-amber">
+            <span class="info-title">⚠️ Что нужно соблюдать</span>
+            <div id="result-conditions-text"></div>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <h4>Рекомендуемые ОКВЭДы</h4>
+          <div id="result-okveds"></div>
+        </div>
+
+        <div id="result-channel"></div>
+
+        <div class="result-section">
+          <h4>Калькулятор взносов и налога</h4>
+          <div class="calc-input-wrap">
+            <label class="calc-input-label" for="calc-monthly">Доход в месяц, ₽</label>
+            <input type="text" class="calc-input mono" id="calc-monthly" value="200 000" inputmode="numeric" autocomplete="off">
+          </div>
+          <div class="calc-result" id="calc-output"></div>
+          <div id="calc-vat-warning" class="hidden">
+            <div class="info info-red">
+              <span class="info-title">⚠️ Внимание: НДС</span>
+              При доходе свыше 20 млн ₽/год вы обязаны платить НДС или перейти на ОСНО. Рассмотрите ООО.
+            </div>
+          </div>
+        </div>
+
+        <div class="share-block" id="share-block">
+          <div class="share-block-title">📤 Поделитесь с разработчиком</div>
+          <div class="share-block-text">Помогите коллеге, который тоже думает об ИП — отправьте ссылку на этот калькулятор.</div>
+          <button class="share-btn" id="share-btn">Поделиться</button>
+        </div>
+
+        <p class="disclaimer">
+          Расчёт носит информационный характер. Льготные ставки и каникулы требуют соответствия региональному законодательству — перечни льготных видов деятельности определяются приложениями к региональным законам. Уточняйте актуальные условия на <a href="https://www.nalog.gov.ru" target="_blank" rel="noopener" class="ext-link">nalog.gov.ru</a> вашего субъекта РФ. Данные верифицированы по состоянию на 06.06.2026.
+        </p>
+
+        <div class="step-nav">
+          <button class="btn-ghost" id="restart-quiz">↻ Пройти заново</button>
+          <button class="btn-primary" id="go-instructor">К инструкции →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 2: INSTRUCTOR ============ -->
+  <section id="instructor-block" class="block">
+    <div class="instructor-progress">
+      <div class="progress-header">
+        <span class="progress-step-label mono" id="step-label">ШАГ 1 / 7</span>
+        <span class="progress-title" id="step-title">Подготовка</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-segment active" data-seg="1"></div>
+        <div class="progress-segment" data-seg="2"></div>
+        <div class="progress-segment" data-seg="3"></div>
+        <div class="progress-segment" data-seg="4"></div>
+        <div class="progress-segment" data-seg="5"></div>
+        <div class="progress-segment" data-seg="6"></div>
+        <div class="progress-segment" data-seg="7"></div>
+      </div>
+    </div>
+
+    <div class="instr-step active" data-instr-step="1">
+      <span class="step-badge">ШАГ 1 / 7</span>
+      <h2>Что нужно приготовить</h2>
+      <p>Соберите документы и доступы. Большинство — у вас уже есть.</p>
+
+      <div class="checklist" id="step1-checklist">
+        <div class="check-item" data-check="passport">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text">Паспорт РФ</div>
+            <span class="check-sub">Оригинал + копии страниц с фото и пропиской</span>
+          </div>
+        </div>
+        <div class="check-item" data-check="inn">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text"><span class="term" data-term="inn">ИНН<span class="term-icon">i</span><span class="term-tip">Индивидуальный номер налогоплательщика. Если у вас его нет — налоговая присвоит автоматически при регистрации ИП.</span></span></div>
+            <span class="check-sub">Если нет — налоговая присвоит при регистрации</span>
+          </div>
+        </div>
+        <div class="check-item" data-check="snils">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text">СНИЛС</div>
+            <span class="check-sub">Зелёная карточка пенсионного страхования</span>
+          </div>
+        </div>
+        <div class="check-item" data-check="contacts">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text">Номер телефона + email</div>
+            <span class="check-sub">Для уведомлений от ФНС</span>
+          </div>
+        </div>
+        <div class="check-item" data-check="gosuslugi">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text">Подтверждённая учётка на <span class="term" data-term="gosuslugi">Госуслугах<span class="term-icon">i</span><span class="term-tip">gosuslugi.ru — единый портал государственных услуг. Уровень «Подтверждённая» получают через банк или МФЦ после идентификации.</span></span></div>
+            <span class="check-sub">Уровень «Подтверждённая»</span>
+          </div>
+        </div>
+        <div class="check-item" data-check="ecp">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text"><span class="term" data-term="ukep">УКЭП<span class="term-icon">i</span><span class="term-tip">Усиленная квалифицированная электронная подпись. Выдаётся в удостоверяющем центре, аккредитованном Минцифры. Для физлица — бесплатно через ФНС.</span></span> или приложение «Госключ» <span class="mono" style="color:var(--text3); font-size:11px;">(опц.)</span></div>
+            <span class="check-sub">Нужно для онлайн-подачи</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info info-blue">
+        <span class="info-title">💡 Госпошлина</span>
+        При онлайн-подаче (Госуслуги, банк, ФНС онлайн) — <b>0 ₽</b>. При личной подаче в ФНС — <b>800 ₽</b>.
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-ghost" disabled>← Назад</button>
+        <button class="btn-primary" data-instr-next>Дальше →</button>
+      </div>
+    </div>
+
+    <div class="instr-step" data-instr-step="2">
+      <span class="step-badge">ШАГ 2 / 7</span>
+      <h2>Укажите чем будете заниматься</h2>
+      <p><span class="term" data-term="okved">ОКВЭД<span class="term-icon">i</span><span class="term-tip">Общероссийский классификатор видов экономической деятельности. Числовой код, по которому налоговая, банки и контрагенты понимают, чем вы занимаетесь.</span></span> — это код вашей деятельности. Один основной (от него больше всего выручки), остальные — дополнительные.</p>
+
+      <div class="okved-list">
+        <div class="okved-item main" data-okved="62.01">
+          <div class="okved-check"></div>
+          <div class="okved-info">
+            <div class="okved-head"><span class="okved-code">62.01</span><span class="okved-badge">ОСНОВНОЙ</span></div>
+            <div class="okved-name">Разработка программного обеспечения</div>
+            <div class="okved-who">Backend / Frontend / Mobile / Fullstack</div>
+          </div>
+        </div>
+        <div class="okved-item" data-okved="62.02">
+          <div class="okved-check"></div>
+          <div class="okved-info">
+            <div class="okved-head"><span class="okved-code">62.02</span></div>
+            <div class="okved-name">IT-консалтинг и архитектура</div>
+            <div class="okved-who">Архитектор, системный аналитик, консультант</div>
+          </div>
+        </div>
+        <div class="okved-item" data-okved="62.03">
+          <div class="okved-check"></div>
+          <div class="okved-info">
+            <div class="okved-head"><span class="okved-code">62.03</span></div>
+            <div class="okved-name">DevOps, администрирование серверов</div>
+            <div class="okved-who">DevOps, SRE, инфраструктура</div>
+          </div>
+        </div>
+        <div class="okved-item" data-okved="62.09">
+          <div class="okved-check"></div>
+          <div class="okved-info">
+            <div class="okved-head"><span class="okved-code">62.09</span></div>
+            <div class="okved-name">Прочие IT-услуги</div>
+            <div class="okved-who">Универсальный дополнительный</div>
+          </div>
+        </div>
+        <div class="okved-item" data-okved="63.11">
+          <div class="okved-check"></div>
+          <div class="okved-info">
+            <div class="okved-head"><span class="okved-code">63.11</span></div>
+            <div class="okved-name">Хостинг, SaaS, обработка данных</div>
+            <div class="okved-who">Платформы, облако</div>
+          </div>
+        </div>
+        <div class="okved-item" data-okved="63.11.1">
+          <div class="okved-check"></div>
+          <div class="okved-info">
+            <div class="okved-head"><span class="okved-code">63.11.1</span></div>
+            <div class="okved-name">Базы данных и информационные ресурсы</div>
+            <div class="okved-who">Data Engineer, AI/ML</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info info-amber">
+        <span class="info-title">⚠️ Правило</span>
+        Основной код — тот, от которого больше всего выручки. Минимум 4 знака: <b>62.01</b>, не просто 62.
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-ghost" data-instr-prev>← Назад</button>
+        <button class="btn-primary" data-instr-next>Дальше →</button>
+      </div>
+    </div>
+
+    <div class="instr-step" data-instr-step="3">
+      <span class="step-badge">ШАГ 3 / 7</span>
+      <h2>Сколько будете платить</h2>
+      <p>Налоговый режим определяет ставку и отчётность.</p>
+
+      <div id="from-quiz-result" class="hidden">
+        <div class="your-result">
+          <div class="your-result-label">Ваш режим из квиза</div>
+          <div class="your-result-mode" id="from-quiz-mode">УСН Доходы · <span class="your-result-rate">6%</span></div>
+        </div>
+      </div>
+
+      <a class="quiz-link" id="goto-quiz-link" href="#" data-goto-quiz>🎯 Пройти квиз и узнать вашу ставку</a>
+
+      <h4>Сравнение режимов для IT:</h4>
+      <div class="mode-list">
+        <div class="mode-card">
+          <div class="mode-name">УСН «Доходы»</div>
+          <div class="mode-rate">1–6%</div>
+          <div class="mode-when">Большинство IT ИП — основной выбор</div>
+        </div>
+        <div class="mode-card">
+          <div class="mode-name"><span class="term" data-term="npd">НПД<span class="term-icon">i</span><span class="term-tip">Налог на профессиональный доход (самозанятость). Простой режим без декларации, без обязательных взносов в ПФР, но с лимитом 2.4 млн ₽/год.</span></span> (самозанятость)</div>
+          <div class="mode-rate">4–6%</div>
+          <div class="mode-when">Если доход &lt; 2.4 млн ₽/год и нет работников</div>
+          <div class="mode-note" style="grid-column: 1 / -1; font-size: 11.5px; color: var(--text2); margin-top: 4px; line-height: 1.5;">
+            ⚠️ Нет пенсионных взносов = нет пенсионных баллов.<br>
+            Нет вычета взносов из налога. При доходе &gt; 700 тыс ₽/год УСН часто выгоднее.
+          </div>
+        </div>
+        <div class="mode-card">
+          <div class="mode-name"><span class="term" data-term="psn">ПСН<span class="term-icon">i</span><span class="term-tip">Патентная система налогообложения. Фиксированная сумма за патент на конкретный вид деятельности. Срок — от 1 до 12 месяцев.</span></span> (патент)</div>
+          <div class="mode-rate">фикс.</div>
+          <div class="mode-when">Если не попали под льготную УСН</div>
+        </div>
+        <div class="mode-card">
+          <div class="mode-name">ОСНО</div>
+          <div class="mode-rate">13–22%</div>
+          <div class="mode-when">НДФЛ + НДС. Не рекомендуется для старта</div>
+        </div>
+      </div>
+
+      <div class="info info-amber">
+        <span class="info-title">⚠️ Важно: сроки</span>
+        Уведомление о выборе УСН/НПД подаёте <b>вместе с заявлением на ИП</b> или в течение <b>30 дней</b> после регистрации. Пропустили срок — до конца года автоматически на <b>ОСНО</b> (НДФЛ 13% + НДС). Сменить режим можно только с 1 января следующего года.
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-ghost" data-instr-prev>← Назад</button>
+        <button class="btn-primary" data-instr-next>Дальше →</button>
+      </div>
+    </div>
+
+    <div class="instr-step" data-instr-step="4">
+      <span class="step-badge">ШАГ 4 / 7</span>
+      <h2>Заполните заявление</h2>
+      <p>Форма <span class="mono">Р21001</span> — заявление о регистрации физлица как ИП.</p>
+
+      <div class="info info-green">
+        <span class="info-title">✓ Если подаёте онлайн</span>
+        Через Госуслуги, банк или ФНС онлайн — заявление формируется автоматически. Вам ничего заполнять не нужно. Этот шаг — для тех, кто идёт в налоговую <b>лично</b>.
+      </div>
+
+      <h4>Если заполняете вручную:</h4>
+      <ul class="rules-list">
+        <li>Заглавные буквы, шрифт <span class="mono">Courier New 18pt</span> (или от руки чёрной ручкой)</li>
+        <li>Один символ = одна ячейка</li>
+        <li>Адрес — строго по <span class="term" data-term="gar">Государственному адресному реестру<span class="term-icon">i</span><span class="term-tip">ФИАС — официальный реестр всех адресов РФ. Проверить точную формулировку вашего адреса можно на fias.nalog.ru. В паспортном штампе может быть сокращённая или устаревшая версия — налоговая её не примет.</span></span> (ФИАС), не по паспортному штампу</li>
+        <li>ИНН обязателен при наличии</li>
+        <li>Подписывать только <b>в присутствии</b> сотрудника налоговой</li>
+      </ul>
+
+      <div class="info info-blue">
+        <span class="info-title">📥 Скачать форму</span>
+        Актуальная форма Р21001 — на сайте <a href="https://www.nalog.gov.ru" target="_blank" rel="noopener" class="ext-link">nalog.gov.ru</a>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-ghost" data-instr-prev>← Назад</button>
+        <button class="btn-primary" data-instr-next>Дальше →</button>
+      </div>
+    </div>
+
+    <div class="instr-step" data-instr-step="5">
+      <span class="step-badge">ШАГ 5 / 7</span>
+      <h2>Как подать документы</h2>
+      <p>Выберите способ. Для разработчика — обычно банк или ФНС онлайн.</p>
+
+      <div class="methods-list">
+        <div class="method-card recommended">
+          <div class="method-name">🏦 Через банк</div>
+          <div class="method-meta"><span>⏱ до 5 дней</span><span>💰 0 ₽</span></div>
+          <div class="method-need">Только паспорт. Банк сам всё оформит и откроет расчётный счёт.</div>
+        </div>
+        <div class="method-card recommended">
+          <div class="method-name">💻 Сайт ФНС «Старт бизнеса»</div>
+          <div class="method-meta"><span>⏱ 1 день</span><span>💰 0 ₽</span></div>
+          <div class="method-need">Нужна <span class="term" data-term="kep">КЭП<span class="term-icon">i</span><span class="term-tip">Квалифицированная электронная подпись. Для физлица бесплатно выдаётся в УЦ ФНС.</span></span> или <span class="term" data-term="goskey">Госключ<span class="term-icon">i</span><span class="term-tip">Бесплатное мобильное приложение от Госуслуг. Позволяет подписывать документы без КЭП.</span></span></div>
+        </div>
+        <div class="method-card">
+          <div class="method-name">🌐 Через Госуслуги</div>
+          <div class="method-meta"><span>⏱ 3 дня</span><span>💰 0 ₽</span></div>
+          <div class="method-need">Нужна КЭП или Госключ</div>
+        </div>
+        <div class="method-card">
+          <div class="method-name">🏢 МФЦ</div>
+          <div class="method-meta"><span>⏱ до 8 дней</span><span>💰 0 ₽</span></div>
+          <div class="method-need">Паспорт лично</div>
+        </div>
+        <div class="method-card">
+          <div class="method-name">📝 Лично в ФНС</div>
+          <div class="method-meta"><span>⏱ 3 дня</span><span>💰 800 ₽</span></div>
+          <div class="method-need">Паспорт лично + заполненное заявление Р21001</div>
+        </div>
+      </div>
+
+      <div class="info info-green">
+        <span class="info-title">✓ Рекомендация</span>
+        Для разработчика оптимален <b>банк</b> или <b>ФНС онлайн</b>. Быстро, бесплатно, без визита.
+      </div>
+
+      <div class="info info-amber">
+        <span class="info-title">⚠️ Какая ФНС</span>
+        ИП регистрируют в инспекции по месту <b>прописки</b> (не по месту жительства/работы). Банк и онлайн-способы определят нужную ФНС сами. Если идёте лично — узнайте свою инспекцию на <a href="https://service.nalog.ru/addrno.do" target="_blank" rel="noopener" class="ext-link">service.nalog.ru/addrno.do</a>.
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-ghost" data-instr-prev>← Назад</button>
+        <button class="btn-primary" data-instr-next>Дальше →</button>
+      </div>
+    </div>
+
+    <div class="instr-step" data-instr-step="6">
+      <span class="step-badge">ШАГ 6 / 7</span>
+      <h2>Что придёт на почту</h2>
+      <p>После регистрации ФНС пришлёт документы — обычно за 1–8 дней.</p>
+
+      <div class="checklist">
+        <div class="check-item checked">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text">Лист записи <span class="term" data-term="egrip">ЕГРИП<span class="term-icon">i</span><span class="term-tip">Единый государственный реестр индивидуальных предпринимателей. Лист записи подтверждает статус ИП и содержит ваш ОГРНИП.</span></span></div>
+            <span class="check-sub">Подтверждает статус ИП</span>
+          </div>
+        </div>
+        <div class="check-item checked">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text">Уведомление о постановке на налоговый учёт</div>
+            <span class="check-sub">С присвоенным ИНН (если не было)</span>
+          </div>
+        </div>
+        <div class="check-item checked">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-text">Подтверждение выбора УСН</div>
+            <span class="check-sub">Если подавали уведомление вместе с заявлением</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info info-blue">
+        <span class="info-title">📄 Бумаги не нужны</span>
+        Электронные документы равносильны оригиналам. Распечатывать необязательно.
+      </div>
+
+      <h4>⚠️ Чтобы не получить отказ:</h4>
+      <div class="reasons-list">
+        <div class="reason-item">✗ Ошибки и опечатки в форме Р21001</div>
+        <div class="reason-item">✗ Не указан ИНН при его наличии</div>
+        <div class="reason-item">✗ Подача не в ту налоговую (нужна по месту прописки)</div>
+        <div class="reason-item">✗ Действующее ИП уже есть</div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-ghost" data-instr-prev>← Назад</button>
+        <button class="btn-primary" data-instr-next>Дальше →</button>
+      </div>
+    </div>
+
+    <div class="instr-step" data-instr-step="7">
+      <span class="step-badge">ШАГ 7 / 7</span>
+      <h2>Вы ИП. Что дальше?</h2>
+      <p>Три обязательных шага в первые недели.</p>
+
+      <div class="action-list">
+        <div class="action-card">
+          <div class="action-icon">🏦</div>
+          <div class="action-content">
+            <div class="action-title">Открыть расчётный счёт</div>
+            <div class="action-desc">Обязательно. Личный счёт для бизнеса использовать нельзя — банк может заблокировать его за нецелевое использование.</div>
+          </div>
+        </div>
+        <div class="action-card">
+          <div class="action-icon">📅</div>
+          <div class="action-content">
+            <div class="action-title">Платить страховые взносы</div>
+            <div class="action-desc">
+              Фиксированные взносы за себя — <b>53 658 ₽ в 2026 году</b>, срок до 31 декабря.<br>
+              Платятся даже при нулевом доходе (кроме НПД и АУСН).<br>
+              <span style="color: var(--text2); font-size: 12px;">
+                ⚠️ При нулевом доходе налога нет — вычесть взносы не из чего. Взносы платить всё равно обязательно.
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="action-card">
+          <div class="action-icon">📋</div>
+          <div class="action-content">
+            <div class="action-title">Сдавать декларацию</div>
+            <div class="action-desc">Раз в год, до 25 апреля следующего года. При нулевом доходе — тоже подаётся (нулевая).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info info-green">
+        <span class="info-title">💡 Лайфхак с взносами</span>
+        ИП без работников <b>уменьшает налог УСН на 100%</b> уплаченных взносов. Платите взносы до 31 декабря — вычитаете из налога за этот же год.<br><br>
+        <b>Пример:</b> при доходе 2.4 млн ₽ и ставке 6% налог = 144 000 ₽. Платите взносы 74 658 ₽ (фикс. + 1% свыше 300k) — налог к доплате уменьшится до <b>69 342 ₽</b>. При ставке 1% или 0% — налог часто полностью «съедается» взносами.
+      </div>
+
+      <div id="finish-state" class="hidden">
+        <div class="finish-banner">
+          <div class="finish-emoji">🎉</div>
+          <div class="finish-title">Вы прошли всю инструкцию!</div>
+          <div class="finish-text">Сохраните в Telegram — пригодится друзьям, которые тоже думают об ИП.</div>
+        </div>
+        <a href="https://t.me/cfoaipractice" target="_blank" rel="noopener" class="channel-card" style="margin-top: 12px;">
+          <div class="channel-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.708l-1.68 7.924c-.127.56-.458.697-.928.434l-2.56-1.887-1.236 1.19c-.137.137-.252.252-.516.252l.184-2.61 4.748-4.29c.206-.184-.045-.286-.32-.102L7.37 14.39l-2.52-.787c-.548-.172-.56-.548.115-.812l9.83-3.79c.457-.165.857.102.709.812h-.574z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="channel-body">
+            <div class="channel-name">CFO + AI</div>
+            <div class="channel-desc">Подписывайтесь — ещё больше инструментов для бизнеса</div>
+          </div>
+          <div class="channel-arrow">→</div>
+        </a>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-ghost" data-instr-prev>← Назад</button>
+        <button class="btn-primary" id="finish-instr">🎉 Готово!</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+// ============================================================
+// TELEGRAM WEB APP INIT
+// ============================================================
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+const inTelegram = !!(tg && tg.initData !== undefined);
+
+if (inTelegram) {
+  document.body.classList.add('in-telegram');
+  tg.ready();
+  tg.expand();
+  try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
+
+  // Apply Telegram theme
+  applyTelegramTheme();
+  tg.onEvent('themeChanged', applyTelegramTheme);
+  tg.onEvent('viewportChanged', () => {
+    document.documentElement.style.setProperty('--sticky-top-h', '0px');
+  });
+}
+
+function applyTelegramTheme() {
+  if (!tg) return;
+  const t = tg.themeParams || {};
+  const isDark = tg.colorScheme === 'dark';
+  document.body.classList.toggle('tg-dark', isDark);
+
+  if (t.bg_color) document.documentElement.style.setProperty('--surface', t.bg_color);
+  if (t.secondary_bg_color) document.documentElement.style.setProperty('--bg', t.secondary_bg_color);
+  if (t.text_color) document.documentElement.style.setProperty('--text', t.text_color);
+  if (t.hint_color) document.documentElement.style.setProperty('--text3', t.hint_color);
+  if (t.button_color) document.documentElement.style.setProperty('--indigo', t.button_color);
+  if (t.section_bg_color) document.documentElement.style.setProperty('--surface2', t.section_bg_color);
+
+  if (isDark) tg.setHeaderColor && tg.setHeaderColor('secondary_bg_color');
+  else tg.setHeaderColor && tg.setHeaderColor('bg_color');
+}
+
+function haptic(type) {
+  if (!tg || !tg.HapticFeedback) return;
+  try {
+    if (type === 'select') tg.HapticFeedback.selectionChanged();
+    else if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+    else if (type === 'warning') tg.HapticFeedback.notificationOccurred('warning');
+    else tg.HapticFeedback.impactOccurred(type || 'light');
+  } catch (e) {}
+}
+
+// ============================================================
+// TAX PARAMETERS 2026
+// ============================================================
+const TAX_PARAMS_2026 = {
+  usn_standard: 0.06,
+  usn_min: 0.01,
+  fixed_contrib: 53658,
+  contrib_1pct_threshold: 300000,
+  contrib_1pct_max: 300888,
+  usn_vat_limit: 20000000,
+  npd_limit: 2400000,
+  year: 2026
+};
+
+// REGION DATA
+// Три механизма льгот:
+// 'holiday'  — каникулы 0% (НК РФ ст.346.20 п.4), 2 налоговых периода, для впервые
+// 'reduced'  — постоянная IT-льгота 1% (НК РФ ст.346.20 п.1)
+// 'tatarstan'— особые условия Татарстана, ставка 1%
+// 'standard' — 6%
+const HINT_HOLIDAY = '0% на первые 2 года — только для впервые открывающих ИП';
+const REGIONS_DATA = [
+  // 0% КАНИКУЛЫ
+  { id: 'spb',         name: 'Санкт-Петербург',           group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'perm',        name: 'Пермский край',              group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'sverdlovsk',  name: 'Свердловская область',       group: 'holiday', until: '31.12.2026', hint: '0% на первые 2 года (каникулы действуют с 01.01.2026)' },
+  { id: 'voronezh',    name: 'Воронежская область',        group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'kemerovo',    name: 'Кемеровская область',        group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'kurgan',      name: 'Курганская область',         group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'altay_rep',   name: 'Республика Алтай',           group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'buryatia',    name: 'Республика Бурятия',         group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'krasnoyarsk', name: 'Красноярский край',          group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'khabarovsk',  name: 'Хабаровский край',           group: 'holiday', until: null,         hint: HINT_HOLIDAY },
+  { id: 'arkhangelsk', name: 'Архангельская область',      group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'novosibirsk', name: 'Новосибирская область',      group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'omsk',        name: 'Омская область',             group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'yaroslavl',   name: 'Ярославская область',        group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'tula',        name: 'Тульская область',           group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'tyumen',      name: 'Тюменская область',          group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'leningrad',   name: 'Ленинградская область',      group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'khmao',       name: 'Ханты-Мансийский АО (ХМАО)', group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'udmurtia',    name: 'Удмуртская Республика',      group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'irkutsk',     name: 'Иркутская область',          group: 'holiday', until: null,         hint: HINT_HOLIDAY },
+  { id: 'mo',          name: 'Московская область',         group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'altay_kray',  name: 'Алтайский край',             group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  { id: 'zabaykalye',  name: 'Забайкальский край',         group: 'holiday', until: '31.12.2026', hint: HINT_HOLIDAY },
+  // КОМБО: 0% + 1% (Амур, Приморский)
+  { id: 'amur',     name: 'Амурская область',  group: 'combo', until: null, hint: '0% первые 2 года → потом 1% постоянно (IT-льгота)' },
+  { id: 'primorye', name: 'Приморский край',   group: 'combo', until: null, hint: '0% первые 2 года → потом 1% постоянно (IT-льгота)' },
+  // 1% IT-ЛЬГОТА постоянная
+  { id: 'rostov',    name: 'Ростовская область',  group: 'reduced',   until: null, hint: '1% постоянно — не ограничена 2 годами, условие: 70%+ дохода от IT' },
+  { id: 'tatarstan', name: 'Республика Татарстан', group: 'tatarstan', until: null, hint: '1% постоянно — при соблюдении одного из условий Татарстана' },
+  // СТАНДАРТ 6%
+  { id: 'moscow',    name: 'Москва',                group: 'standard', until: null, hint: 'Льготных ставок для ИП нет' },
+  { id: 'krasnodar', name: 'Краснодарский край',    group: 'standard', until: null, hint: 'Льготных ставок для ИП нет' },
+  { id: 'nizhny',    name: 'Нижегородская область', group: 'standard', until: null, hint: 'Льготных ставок для ИП нет' },
+  { id: 'samara',    name: 'Самарская область',     group: 'standard', until: null, hint: 'Льготных ставок для ИП нет' },
+  { id: 'other',     name: 'Другой регион',         group: 'standard', until: null, hint: 'Проверьте наличие льготы на nalog.gov.ru — в 2026 году льготы есть в 25+ регионах' }
+];
+const REGION_GROUP = {};
+REGIONS_DATA.forEach(r => { REGION_GROUP[r.id] = r.group; });
+const GROUP_META = {
+  holiday:   { label: '🌱 0% — Каникулы (первые 2 года)',         badgeClass: 'badge-holiday',   badgeText: '0% → 6%' },
+  combo:     { label: '🌿 0%→1% — Каникулы, потом IT-льгота',     badgeClass: 'badge-combo',     badgeText: '0%→1%' },
+  reduced:   { label: '✨ 1% — IT-льгота постоянная',              badgeClass: 'badge-reduced',   badgeText: '1%' },
+  tatarstan: { label: '✨ 1% — Татарстан (особые условия)',        badgeClass: 'badge-tatarstan', badgeText: '1%' },
+  standard:  { label: '📊 6% — Стандартная ставка',                badgeClass: 'badge-standard',  badgeText: '6%' }
+};
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  region: '',
+  regionGroup: '',
+  firstIP: null,
+  noRegionChange: null,
+  noEmployees: null,
+  itIncome70: null,
+  tatarstan: { small_town: false, it_90: false, technopark: false },
+  quizCompleted: false,
+  finalRate: null,
+  finalMode: '',
+  finalStatus: '',
+  activeTab: 'quiz'
+};
+
+const STEP_TITLES = {
+  1: 'Подготовка', 2: 'ОКВЭДы', 3: 'Налог. режим',
+  4: 'Заявление', 5: 'Подача', 6: 'Результат', 7: 'После открытия'
+};
+
+let history = [];
+let currentInstrStep = 1;
+let currentQuizStep = '1';
+
+// ============================================================
+// HELPERS
+// ============================================================
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const parseNum = s => Number(String(s).replace(/[^0-9]/g, '')) || 0;
+
+function syncStickyOffset() {
+  const el = document.querySelector('.sticky-top');
+  if (el) document.documentElement.style.setProperty('--sticky-top-h', el.offsetHeight + 'px');
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(name) {
+  state.activeTab = name;
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  $$('.block').forEach(b => b.classList.toggle('active', b.id === name + '-block'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  haptic('select');
+  updateTelegramButtons();
+}
+
+$$('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+$$('[data-goto-quiz]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); switchTab('quiz'); }));
+
+// ============================================================
+// QUIZ NAVIGATION
+// ============================================================
+function getNextQuizStep(current) {
+  if (current === '1') return state.regionGroup === 'standard' ? 'result' : '2';
+  if (current === '2') return '3';
+  if (current === '3') return '4';
+  if (current === '4') {
+    if (state.region === 'tatarstan') return '6';
+    return '5'; // все holiday — шаг 5 (70% IT)
+  }
+  if (current === '5') return state.region === 'tatarstan' ? '6' : 'result';
+  if (current === '6') return 'result';
+  return 'result';
+}
+
+function getQuizStepIndex(step) {
+  if (state.regionGroup === 'standard') return 1;
+  const map = { '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 5 };
+  return map[step] || 1;
+}
+function getQuizTotalSteps() {
+  if (state.regionGroup === 'standard') return 1;
+  if (state.region === 'tatarstan') return 5; // шаги 1-4, 6
+  return 5; // шаги 1-5 для всех holiday
+}
+
+function showQuizStep(step) {
+  currentQuizStep = step;
+  $$('.quiz-step').forEach(s => s.classList.remove('active'));
+  const target = $('.quiz-step[data-step="' + step + '"]');
+  if (target) target.classList.add('active');
+
+  const progressWrap = $('#quiz-progress-wrap');
+  if (step === 'result') {
+    progressWrap.style.display = 'none';
+    renderResult();
+    haptic('success');
+  } else {
+    progressWrap.style.display = 'flex';
+    const total = getQuizTotalSteps();
+    const idx = getQuizStepIndex(step);
+    $('#quiz-progress-fill').style.width = ((idx / total) * 100) + '%';
+    $('#quiz-progress-label').textContent = idx + ' / ' + total;
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  updateTelegramButtons();
+}
+
+// ============================================================
+// REGION PICKER
+// ============================================================
+function renderRegionList(query) {
+  const list = document.getElementById('region-list');
+  const empty = document.getElementById('region-empty');
+  const q = (query || '').trim().toLowerCase();
+  const filtered = REGIONS_DATA.filter(r => !q || r.name.toLowerCase().includes(q));
+  if (!filtered.length) {
+    list.innerHTML = ''; empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  const ORDER = ['combo', 'holiday', 'reduced', 'tatarstan', 'standard'];
+  const groups = {};
+  ORDER.forEach(g => { groups[g] = []; });
+  filtered.forEach(r => { groups[ORDER.includes(r.group) ? r.group : 'standard'].push(r); });
+  let html = '';
+  ORDER.forEach(g => {
+    const items = groups[g];
+    if (!items.length) return;
+    const meta = GROUP_META[g];
+    html += '<div class="region-group-label">' + meta.label + '</div>';
+    items.forEach(r => {
+      const sel = state.region === r.id ? ' selected' : '';
+      const untilStr = r.until ? ' · до ' + r.until : '';
+      html += '<button class="region-btn' + sel + '" type="button" data-rid="' + r.id + '" data-rgroup="' + r.group + '">' +
+        '<span class="region-btn-left">' +
+          '<span class="region-btn-name">' + r.name + '</span>' +
+          '<span class="region-btn-hint">' + r.hint + untilStr + '</span>' +
+        '</span>' +
+        '<span class="region-badge ' + meta.badgeClass + '">' + meta.badgeText + '</span>' +
+        '</button>';
+    });
+  });
+  list.innerHTML = html;
+  list.querySelectorAll('.region-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectRegion(btn.dataset.rid, btn.dataset.rgroup));
+  });
+}
+
+function selectRegion(id, group) {
+  state.region = id;
+  state.regionGroup = group;
+  const r = REGIONS_DATA.find(x => x.id === id);
+  document.getElementById('region-selected-name').textContent = r ? r.name : id;
+  document.getElementById('region-selected-display').classList.add('visible');
+  document.getElementById('region-picker').style.display = 'none';
+  document.getElementById('q1-next').disabled = false;
+  haptic('select');
+  renderRegionList(document.getElementById('region-search-input').value);
+}
+
+document.getElementById('region-change-btn').addEventListener('click', () => {
+  document.getElementById('region-selected-display').classList.remove('visible');
+  document.getElementById('region-picker').style.display = '';
+  document.getElementById('region-search-input').value = '';
+  document.getElementById('q1-next').disabled = true;
+  state.region = '';
+  state.regionGroup = '';
+  renderRegionList('');
+  document.getElementById('region-search-input').focus();
+  haptic('light');
+});
+
+document.getElementById('region-search-input').addEventListener('input', e => renderRegionList(e.target.value));
+renderRegionList('');
+
+$$('.yn-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.yn;
+    const val = btn.dataset.val === 'true';
+    state[key] = val;
+    const step = btn.closest('.quiz-step');
+    step.querySelectorAll('.yn-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const next = step.querySelector('[data-quiz-next]');
+    if (next) next.disabled = false;
+    haptic('select');
+  });
+});
+
+function validateTatBtn() {
+  const tatOK = Object.values(state.tatarstan).some(v => v);
+  const btn = document.querySelector('.quiz-step[data-step="6"] [data-quiz-finish]');
+  if (btn) {
+    btn.disabled = !tatOK;
+    btn.title = tatOK ? '' : 'Выберите хотя бы одно условие';
+  }
+}
+$$('input[data-tat]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    state.tatarstan[cb.dataset.tat] = cb.checked;
+    cb.closest('.multi-item').classList.toggle('checked', cb.checked);
+    validateTatBtn();
+    haptic('select');
+  });
+});
+
+$$('[data-quiz-next]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const currentStep = btn.closest('.quiz-step').dataset.step;
+    history.push(currentStep);
+    showQuizStep(getNextQuizStep(currentStep));
+    haptic('light');
+  });
+});
+
+$$('[data-quiz-prev]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (history.length > 0) {
+      showQuizStep(history.pop());
+      haptic('light');
+    }
+  });
+});
+
+$$('[data-quiz-finish]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const currentStep = btn.closest('.quiz-step').dataset.step;
+    history.push(currentStep);
+    showQuizStep('result');
+  });
+});
+
+$('#restart-quiz').addEventListener('click', () => {
+  state.region = ''; state.regionGroup = '';
+  state.firstIP = null; state.noRegionChange = null;
+  state.noEmployees = null; state.itIncome70 = null;
+  state.tatarstan = { small_town: false, it_90: false, technopark: false };
+  state.quizCompleted = false;
+  state.finalRate = null; state.finalMode = ''; state.finalStatus = '';
+  history = [];
+  document.getElementById('region-selected-display').classList.remove('visible');
+  document.getElementById('region-picker').style.display = '';
+  document.getElementById('region-search-input').value = '';
+  renderRegionList('');
+  $('#q1-next').disabled = true;
+  $$('.yn-btn').forEach(b => b.classList.remove('selected'));
+  $$('[data-quiz-next]').forEach(b => b.disabled = true);
+  $$('input[data-tat]').forEach(c => {
+    c.checked = false;
+    c.closest('.multi-item').classList.remove('checked');
+  });
+  validateTatBtn();
+  showQuizStep('1');
+  haptic('light');
+});
+
+$('#go-instructor').addEventListener('click', () => switchTab('instructor'));
+
+// ============================================================
+// DETERMINE RATE
+// ============================================================
+function determineRate() {
+  if (state.regionGroup === 'standard') {
+    return { rate: TAX_PARAMS_2026.usn_standard, mode: 'УСН Доходы · стандартная ставка',
+      status: 'standard',
+      reason: 'В вашем регионе нет подтверждённой IT-льготы для ИП на УСН. Возможно, в регионе действует льгота — уточните на nalog.ru вашего субъекта РФ.' };
+  }
+  // Combo (Амур, Приморский): 0% если впервые + всё ок, иначе 1%
+  if (state.regionGroup === 'combo') {
+    if (state.firstIP === true && state.noRegionChange === true &&
+        state.noEmployees === true && state.itIncome70 === true) {
+      return { rate: 0, mode: 'УСН Доходы · каникулы 0% → потом 1%', status: 'combo',
+        reason: 'Повезло дважды: сначала 0% на 2 года (каникулы), потом автоматически 1% постоянно (IT-льгота региона).' };
+    }
+    if (state.noEmployees === true && state.itIncome70 === true) {
+      return { rate: TAX_PARAMS_2026.usn_min, mode: 'УСН Доходы · IT-льгота 1%', status: 'reduced',
+        reason: 'IT-льгота 1% постоянная. Каникулы 0% недоступны (не первое ИП или не выполнены все условия), но IT-льгота действует.' };
+    }
+    // Иначе провалится в общие fallback-проверки ниже
+  }
+  if (state.firstIP === false) {
+    return { rate: TAX_PARAMS_2026.usn_standard, mode: 'УСН Доходы · стандартная ставка',
+      status: 'fallback',
+      reason: 'Налоговые каникулы доступны только при первом открытии ИП. Если ранее были ИП и закрыли — это не «впервые».' };
+  }
+  if (state.noEmployees === false) {
+    return { rate: TAX_PARAMS_2026.usn_standard, mode: 'УСН Доходы · стандартная ставка',
+      status: 'fallback',
+      reason: 'Большинство региональных каникул действуют для ИП без наёмных работников (или при средней численности ≤ 15 чел.). Уточните условия вашего региона на nalog.ru.' };
+  }
+  if (state.noRegionChange === false) {
+    return { rate: TAX_PARAMS_2026.usn_standard, mode: 'УСН Доходы · стандартная ставка',
+      status: 'fallback',
+      reason: 'Налоговая может отказать в каникулах, если прописка в льготном регионе появилась незадолго до открытия ИП.' };
+  }
+  if (state.itIncome70 === false) {
+    return { rate: TAX_PARAMS_2026.usn_standard, mode: 'УСН Доходы · стандартная ставка',
+      status: 'fallback',
+      reason: 'Большинство региональных законов требуют, чтобы доля дохода от льготного вида деятельности составляла не менее 70%. Уточните точный порог в законе вашего региона.' };
+  }
+  // Татарстан — отдельная логика
+  if (state.region === 'tatarstan') {
+    const tatOK = Object.values(state.tatarstan).some(v => v);
+    if (!tatOK) {
+      return { rate: TAX_PARAMS_2026.usn_standard, mode: 'УСН Доходы · стандартная ставка',
+        status: 'fallback',
+        reason: 'Для льготной ставки 1% в Татарстане нужно соответствовать хотя бы одному из дополнительных условий.' };
+    }
+    const selectedNames = [];
+    if (state.tatarstan.small_town) selectedNames.push('город <7 тыс.');
+    if (state.tatarstan.it_90) selectedNames.push('90%+ IT');
+    if (state.tatarstan.technopark) selectedNames.push('технопарк');
+    return { rate: TAX_PARAMS_2026.usn_min, mode: 'УСН Доходы · Татарстан 1%', status: 'reduced',
+      reason: 'Льгота 1% по закону Республики Татарстан. Вы соответствуете условиям: ' +
+        selectedNames.join(', ') + '. Льгота постоянная — сохраняйте эти условия.' };
+  }
+  // IT-льготная ставка 1% (Ростов, Амур IT, Приморье IT)
+  if (state.regionGroup === 'reduced') {
+    return { rate: TAX_PARAMS_2026.usn_min, mode: 'УСН Доходы · IT-льгота 1%', status: 'reduced',
+      reason: 'Постоянная региональная IT-льгота 1%. Условия выполнены: первое ИП, нет работников, 70%+ дохода от IT-деятельности (ОКВЭД 62.xx).' };
+  }
+  // Все условия — каникулы 0%
+  return { rate: 0, mode: 'УСН Доходы · налоговые каникулы', status: 'holiday',
+    reason: 'Все условия для каникул выполнены: первое ИП, нет работников, регион не менялся, 70%+ дохода от IT.' };
+}
+
+// ============================================================
+// BUILD CONDITIONS CARD
+// ============================================================
+function buildConditions(status, region) {
+  if (status === 'combo') {
+    return (
+      '<div class="condition-card condition-combo">' +
+        '<div class="cond-header">' +
+          '<span class="cond-type">Каникулы 0% → IT-льгота 1%</span>' +
+          '<span class="cond-duration">2 года по 0%, затем 1% постоянно</span>' +
+        '</div>' +
+        '<ul class="cond-list">' +
+          '<li>Подайте уведомление об УСН при регистрации или в течение 30 дней</li>' +
+          '<li>Доля IT-дохода (ОКВЭД 62.xx) — не менее 70%</li>' +
+          '<li>Не нанимайте сотрудников</li>' +
+          '<li>Не меняйте прописку</li>' +
+          '<li>После 2 лет ставка автоматически станет 1% — ничего дополнительно делать не нужно</li>' +
+        '</ul>' +
+      '</div>'
+    );
+  }
+  if (status === 'holiday') {
+    return (
+      '<div class="condition-card condition-holiday">' +
+        '<div class="cond-header">' +
+          '<span class="cond-type">Налоговые каникулы — 0%</span>' +
+          '<span class="cond-duration">Первые 2 налоговых периода (год регистрации + следующий). После — стандартная ставка вашего региона.</span>' +
+        '</div>' +
+        '<ul class="cond-list">' +
+          '<li>Подайте уведомление об УСН при регистрации или в течение 30 дней</li>' +
+          '<li>Убедитесь, что ОКВЭД 62.01 включён в перечень льготных видов регионального закона — ' +
+            '<a href="https://www.nalog.gov.ru" target="_blank" rel="noopener" class="ext-link">проверьте на nalog.gov.ru</a></li>' +
+          '<li>Доля IT-дохода (ОКВЭД 62.xx) — не менее 70%</li>' +
+          '<li>Не нанимайте сотрудников (лимит: уточните для вашего региона)</li>' +
+        '</ul>' +
+      '</div>'
+    );
+  }
+  if (status === 'reduced') {
+    const isTat = region === 'tatarstan';
+    const tatDetail = isTat
+      ? '<li>Сохраняйте соответствие условиям Татарстана (город &lt;7 тыс., технопарк или 90%+ IT)</li>'
+      : '<li>Уточните перечень льготных ОКВЭД в законе вашего региона на ' +
+          '<a href="https://www.nalog.gov.ru" target="_blank" rel="noopener" class="ext-link">nalog.gov.ru</a></li>';
+    return (
+      '<div class="condition-card condition-reduced">' +
+        '<div class="cond-header">' +
+          '<span class="cond-type">IT-льготная ставка — 1%</span>' +
+          '<span class="cond-duration">Постоянная — не ограничена по времени, действует пока соблюдаете условия.</span>' +
+        '</div>' +
+        '<ul class="cond-list">' +
+          '<li>Подайте уведомление об УСН при регистрации или в течение 30 дней</li>' +
+          '<li>Доля IT-дохода (ОКВЭД 62.xx) — не менее 70%</li>' +
+          '<li>Не нанимайте сотрудников</li>' +
+          tatDetail +
+        '</ul>' +
+      '</div>'
+    );
+  }
+  return (
+    '<div class="condition-card condition-standard">' +
+      '<div class="cond-header">' +
+        '<span class="cond-type">Стандартная ставка — 6%</span>' +
+        '<span class="cond-duration">Постоянная. Уменьшается на страховые взносы — для ИП без работников до 100%.</span>' +
+      '</div>' +
+      '<ul class="cond-list">' +
+        '<li>Подайте уведомление об УСН при регистрации или в течение 30 дней</li>' +
+        '<li>Платите взносы до 31 декабря — вычитаете из налога за этот же год</li>' +
+      '</ul>' +
+    '</div>'
+  );
+}
+
+// ============================================================
+// RENDER RESULT
+// ============================================================
+function renderResult() {
+  const result = determineRate();
+  state.finalRate = result.rate;
+  state.finalMode = result.mode;
+  state.finalStatus = result.status;
+  state.quizCompleted = true;
+
+  $('#result-rate').textContent = (result.rate * 100).toFixed(0) + '%';
+  $('#result-mode').textContent = result.mode;
+
+  let explHTML = '';
+  if (result.status === 'combo') {
+    explHTML = '<div class="info info-green"><span class="info-title">🎉 Двойная льгота: 0% → 1%</span>' + result.reason + '</div>';
+  } else if (result.status === 'holiday') {
+    explHTML = '<div class="info info-green"><span class="info-title">🎉 Налоговые каникулы — 0%</span>' + result.reason + '</div>';
+  } else if (result.status === 'reduced') {
+    explHTML = '<div class="info info-green"><span class="info-title">✓ Льготная ставка — 1%</span>' + result.reason + '</div>';
+  } else if (result.status === 'fallback') {
+    explHTML =
+      '<div class="info info-amber">' +
+        '<span class="info-title">ℹ️ Стандартная ставка — 6%</span>' +
+        result.reason +
+        '<br><br><b>Что можно сделать:</b>' +
+        '<ul style="margin-top:6px;padding-left:18px;">' +
+        '<li>Уточните условия льготы для вашего региона на ' +
+          '<a href="https://www.nalog.gov.ru" target="_blank" rel="noopener" class="ext-link">nalog.gov.ru</a></li>' +
+        '<li>Рассмотрите <b>НПД (самозанятость)</b> — если доход &lt; 2.4 млн ₽/год и нет работников: ставка 4–6%, без взносов, без декларации</li>' +
+        '<li>При ставке 6% УСН — налог уменьшается на взносы до 100%, эффективная нагрузка часто ниже номинальной</li>' +
+        '</ul>' +
+      '</div>';
+  } else {
+    explHTML =
+      '<div class="info info-blue">' +
+        '<span class="info-title">ℹ️ Стандартная ставка — 6%</span>' +
+        result.reason +
+        '<br><br>Если вы выбрали «Другой регион» — проверьте наличие каникул на ' +
+        '<a href="https://www.nalog.gov.ru" target="_blank" rel="noopener" class="ext-link">nalog.gov.ru</a>: ' +
+        'в 2026 году каникулы действуют в 25+ регионах.' +
+      '</div>';
+  }
+  $('#result-explanation').innerHTML = explHTML;
+
+  $('#result-conditions-text').innerHTML = buildConditions(result.status, state.region);
+
+  $('#result-okveds').innerHTML =
+    '<div class="info info-blue">' +
+      '<span class="info-title">📝 Минимум для разработчика</span>' +
+      'Основной: <span class="mono"><b>62.01</b></span> — разработка ПО.<br>' +
+      'Дополнительные: <span class="mono">62.02</span> (консалтинг), <span class="mono">62.03</span> (DevOps), <span class="mono">62.09</span> (прочие IT).' +
+    '</div>';
+
+  $('#result-channel').innerHTML =
+    '<a href="https://t.me/cfoaipractice" target="_blank" rel="noopener" class="channel-card">' +
+      '<div class="channel-icon">' +
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.708l-1.68 7.924c-.127.56-.458.697-.928.434l-2.56-1.887-1.236 1.19c-.137.137-.252.252-.516.252l.184-2.61 4.748-4.29c.206-.184-.045-.286-.32-.102L7.37 14.39l-2.52-.787c-.548-.172-.56-.548.115-.812l9.83-3.79c.457-.165.857.102.709.812h-.574z" fill="currentColor"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="channel-body">' +
+        '<div class="channel-name">CFO + AI</div>' +
+        '<div class="channel-desc">Честно о внедрении — больше инструментов для бизнеса</div>' +
+      '</div>' +
+      '<div class="channel-arrow">→</div>' +
+    '</a>';
+
+  calc();
+}
+
+// ============================================================
+// CALCULATOR
+// ============================================================
+function calc() {
+  if (!state.quizCompleted) return;
+  const monthly = parseNum($('#calc-monthly').value);
+  const annual = monthly * 12;
+  const rate = state.finalRate;
+  const taxRaw = annual * rate;
+
+  const fixed = TAX_PARAMS_2026.fixed_contrib;
+  const var1pct = Math.min(
+    Math.max(0, annual - TAX_PARAMS_2026.contrib_1pct_threshold) * 0.01,
+    TAX_PARAMS_2026.contrib_1pct_max
+  );
+  const totalContrib = fixed + var1pct;
+  const taxToPay = Math.max(0, taxRaw - totalContrib);
+  const taxReduced = taxRaw > 0 && taxToPay === 0;
+  const net = Math.max(0, annual - taxToPay - totalContrib);
+  const effective = annual > 0 ? ((taxToPay + totalContrib) / annual * 100) : 0;
+  const taxRowClass = taxReduced ? 'calc-row zero' : 'calc-row';
+
+  $('#calc-output').innerHTML =
+    '<div class="calc-row income"><span class="calc-row-label">Доход в год</span><span class="calc-row-value">' + fmt(annual) + ' ₽</span></div>' +
+    '<div class="calc-row"><span class="calc-row-label">Налог УСН (' + (rate * 100).toFixed(0) + '%)</span><span class="calc-row-value">' + fmt(taxRaw) + ' ₽</span></div>' +
+    '<div class="calc-row"><span class="calc-row-label">Взносы фиксир. (2026)</span><span class="calc-row-value">' + fmt(fixed) + ' ₽</span></div>' +
+    '<div class="calc-row"><span class="calc-row-label">Взносы 1% свыше 300 тыс.</span><span class="calc-row-value">' + fmt(var1pct) + ' ₽</span></div>' +
+    '<div class="' + taxRowClass + '"><span class="calc-row-label">Налог к уплате (после вычета взносов)</span><span class="calc-row-value">' + fmt(taxToPay) + ' ₽</span></div>' +
+    '<div class="calc-row total"><span class="calc-row-label">К уплате всего в год</span><span class="calc-row-value">' + fmt(taxToPay + totalContrib) + ' ₽</span></div>' +
+    '<div class="calc-row"><span class="calc-row-label">На руки в год</span><span class="calc-row-value" style="color:var(--green)">' + fmt(net) + ' ₽</span></div>' +
+    '<div class="calc-row"><span class="calc-row-label">Эффективная нагрузка</span><span class="calc-row-value mono">' + effective.toFixed(2) + '%</span></div>';
+
+  $('#calc-vat-warning').classList.toggle('hidden', annual <= TAX_PARAMS_2026.usn_vat_limit);
+}
+
+$('#calc-monthly').addEventListener('input', () => calc());
+$('#calc-monthly').addEventListener('blur', e => {
+  const v = parseNum(e.target.value);
+  e.target.value = v ? fmt(v) : '';
+  calc();
+});
+$('#calc-monthly').addEventListener('focus', e => e.target.select());
+
+// ============================================================
+// INSTRUCTOR NAVIGATION
+// ============================================================
+function showInstrStep(n) {
+  currentInstrStep = n;
+  $$('.instr-step').forEach(s => s.classList.toggle('active', s.dataset.instrStep == n));
+  $('#step-label').textContent = 'ШАГ ' + n + ' / 7';
+  $('#step-title').textContent = STEP_TITLES[n];
+
+  $$('.progress-segment').forEach(seg => {
+    const i = +seg.dataset.seg;
+    seg.classList.remove('completed', 'active');
+    if (i < n) seg.classList.add('completed');
+    else if (i === n) seg.classList.add('active');
+  });
+
+  if (n === 3) {
+    if (state.quizCompleted) {
+      const ratePercent = (state.finalRate * 100).toFixed(0);
+      $('#from-quiz-mode').innerHTML = state.finalMode + ' · <span class="your-result-rate">' + ratePercent + '%</span>';
+      $('#from-quiz-result').classList.remove('hidden');
+      $('#goto-quiz-link').classList.add('hidden');
+    } else {
+      $('#from-quiz-result').classList.add('hidden');
+      $('#goto-quiz-link').classList.remove('hidden');
+    }
+  }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  try { sessionStorage.setItem('instr_step', String(n)); } catch (e) {}
+  updateTelegramButtons();
+}
+
+$$('[data-instr-next]').forEach(b => b.addEventListener('click', () => {
+  if (currentInstrStep < 7) { showInstrStep(currentInstrStep + 1); haptic('light'); }
+}));
+$$('[data-instr-prev]').forEach(b => b.addEventListener('click', () => {
+  if (currentInstrStep > 1) { showInstrStep(currentInstrStep - 1); haptic('light'); }
+}));
+
+$('#finish-instr').addEventListener('click', () => {
+  $('#finish-state').classList.remove('hidden');
+  haptic('success');
+  requestAnimationFrame(() => {
+    document.getElementById('finish-state').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+
+// ============================================================
+// TELEGRAM BUTTONS (BackButton, MainButton)
+// ============================================================
+function updateTelegramButtons() {
+  if (!inTelegram) return;
+  if (state.activeTab === 'quiz') {
+    if (currentQuizStep === '1' || currentQuizStep === 'result') tg.BackButton.hide();
+    else tg.BackButton.show();
+  } else {
+    if (currentInstrStep > 1) tg.BackButton.show();
+    else tg.BackButton.hide();
+  }
+}
+
+if (inTelegram) {
+  tg.BackButton.onClick(() => {
+    if (state.activeTab === 'quiz') {
+      if (history.length > 0) { showQuizStep(history.pop()); haptic('light'); }
+    } else {
+      if (currentInstrStep > 1) { showInstrStep(currentInstrStep - 1); haptic('light'); }
+    }
+  });
+}
+
+// ============================================================
+// CHECKLISTS (sessionStorage)
+// ============================================================
+function initChecklist(selector, key) {
+  const items = $$(selector + ' .check-item[data-check]');
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(key) || '{}'); } catch (e) {}
+  items.forEach(item => {
+    const id = item.dataset.check;
+    if (saved[id]) item.classList.add('checked');
+    item.addEventListener('click', e => {
+      if (e.target.closest('.term')) return;
+      item.classList.toggle('checked');
+      saved[id] = item.classList.contains('checked');
+      try { sessionStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      haptic('select');
+    });
+  });
+}
+initChecklist('#step1-checklist', 'checklist_step1');
+
+(function () {
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem('okved') || '{}'); } catch (e) {}
+  $$('.okved-item').forEach(item => {
+    const code = item.dataset.okved;
+    if (saved[code]) item.classList.add('checked');
+    item.addEventListener('click', e => {
+      if (e.target.closest('.term')) return;
+      item.classList.toggle('checked');
+      saved[code] = item.classList.contains('checked');
+      try { sessionStorage.setItem('okved', JSON.stringify(saved)); } catch (e) {}
+      haptic('select');
+    });
+  });
+})();
+
+// ============================================================
+// TOOLTIPS
+// ============================================================
+$$('.term').forEach(el => {
+  el.addEventListener('click', e => {
+    e.stopPropagation();
+    const tip = el.querySelector('.term-tip');
+    if (!tip) return;
+    const wasShown = tip.classList.contains('show');
+    $$('.term-tip.show').forEach(t => t.classList.remove('show'));
+    if (!wasShown) { tip.classList.add('show'); haptic('select'); }
+  });
+});
+document.addEventListener('click', () => {
+  $$('.term-tip.show').forEach(t => t.classList.remove('show'));
+});
+
+// ============================================================
+// SHARE
+// ============================================================
+$('#share-btn').addEventListener('click', () => {
+  const shareUrl = location.href.split('?')[0];
+  const shareText = 'Калькулятор и инструкция по открытию ИП для разработчика — ставка от 0% до 6% в зависимости от региона.';
+
+  if (inTelegram && tg.openTelegramLink) {
+    const url = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText);
+    tg.openTelegramLink(url);
+    haptic('success');
+  } else if (navigator.share) {
+    navigator.share({ title: 'ИП для разработчика', text: shareText, url: shareUrl }).catch(() => {});
+  } else {
+    navigator.clipboard && navigator.clipboard.writeText(shareUrl + '\n\n' + shareText);
+    alert('Ссылка скопирована');
+  }
+});
+
+// ============================================================
+// TG-NATIVE: открывать t.me/ ссылки нативно через Telegram
+// ============================================================
+if (inTelegram) {
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="https://t.me/"]');
+    if (!link) return;
+    e.preventDefault();
+    haptic('select');
+    if (tg.openTelegramLink) {
+      tg.openTelegramLink(link.href);
+    } else if (tg.openLink) {
+      tg.openLink(link.href);
+    } else {
+      window.open(link.href, '_blank');
+    }
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+syncStickyOffset();
+window.addEventListener('resize', syncStickyOffset);
+window.addEventListener('load', syncStickyOffset);
+
+try {
+  const savedStep = +sessionStorage.getItem('instr_step') || 1;
+  showInstrStep(savedStep >= 1 && savedStep <= 7 ? savedStep : 1);
+} catch (e) { showInstrStep(1); }
+
+showQuizStep('1');
+updateTelegramButtons();
+</script>
+</body>
+</html>
