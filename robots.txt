@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /.git/
+Disallow: /.github/
+
+Sitemap: https://nikiforovagalinafinance-hub.github.io/ip-instructor-tg/sitemap.xml
